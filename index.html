@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Command Centre">
+<title>🪖 Indian Army Command Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;600;700;900&family=Source+Code+Pro:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN SYSTEM — TACTICAL LUXURY
+   Warm khaki base · Gold accents · Army ceremonial
+═══════════════════════════════════════════════════ */
+:root {
+  /* Core palette — warmer and brighter for readability */
+  --bg:          #1a160d;
+  --bg2:         #221d12;
+  --bg3:         #2c2618;
+  --surface:     #363020;
+  --surface2:    #413a28;
+  --surface3:    #4d4530;
+
+  /* Borders — more visible */
+  --border:      #4a4228;
+  --border2:     #6b5e2e;
+  --border3:     #e8b800;
+
+  /* Text — bright warm cream, fully readable */
+  --text-head:   #f8f3e2;
+  --text-body:   #e0d4a8;
+  --text-muted:  #a89870;
+  --text-bright: #ffffff;
+
+  /* Gold family */
+  --gold:        #f5c518;
+  --gold2:       #d4a017;
+  --gold3:       #b8860b;
+  --gold-glow:   rgba(245,197,24,0.35);
+
+  /* Army green */
+  --green:       #5a8a3a;
+  --green2:      #4a7c3f;
+  --green-bright:#7abf50;
+  --green-neon:  #39ff14;
+  --green-glow:  rgba(90,138,58,0.4);
+
+  /* Saffron / orange */
+  --saffron:     #ff8c00;
+  --saffron2:    #e07000;
+
+  /* Red */
+  --red:         #c0392b;
+  --red2:        #e74c3c;
+
+  /* Challenge */
+  --chal:        #1a1200;
+  --chal-border: #8b5e00;
+  --chal-gold:   #ffaa00;
+
+  /* Shadows & glows */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.6), 0 1px 0 rgba(245,197,24,0.1) inset;
+  --shadow-gold: 0 0 20px rgba(245,197,24,0.3), 0 0 60px rgba(245,197,24,0.1);
+  --shadow-green:0 0 20px rgba(90,138,58,0.4);
+}
+
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; background: #1a160d; }
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg);
+  color: var(--text-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── ANIMATED CAMO BACKGROUND ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px, transparent 20px,
+      #282210 20px, #282210 40px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px, transparent 30px,
+      #231e0e 30px, #231e0e 60px
+    );
+  pointer-events: none;
+}
+
+
+/* ─── LAYOUT WRAPPER ─── */
+.app {
+  position: relative; z-index: 1;
+  max-width: 860px; margin: 0 auto;
+  padding: 14px 12px 80px;
+}
+
+/* ─── CARD BASE ─── */
+.card {
+  background: linear-gradient(145deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  opacity: 0.6;
+}
+
+/* ─── SECTION TITLE ─── */
+.sec-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-title::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border2), transparent);
+}
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+.header {
+  background: linear-gradient(160deg, #1e1b0e 0%, #2a2416 40%, #1a1608 100%);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+}
+
+/* Diagonal accent stripe */
+.header::before {
+  content: '';
+  position: absolute; top: -2px; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg,
+    var(--green2) 0%, var(--green2) 33%,
+    var(--gold) 33%, var(--gold) 66%,
+    var(--saffron) 66%, var(--saffron) 100%
+  );
+  opacity: 0.9;
+}
+.header::after {
+  content: '';
+  position: absolute; bottom: 0; right: 0;
+  width: 200px; height: 200px;
+  background: none;
+  pointer-events: none;
+}
+
+.hdr-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Emblem */
+.emblem-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.emblem {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, #2a2200, #4a3800);
+  border-radius: 50%;
+  border: 2px solid var(--gold2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  box-shadow: var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,0.1);
+  animation: emblemPulse 4s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+.emblem-ring {
+  position: absolute; inset: -6px;
+  border-radius: 50%;
+  border: 1px solid #6b5500;
+  animation: ringRotate 12s linear infinite;
+}
+.emblem-ring::before {
+  content: '★ ★ ★ ★ ★';
+  position: absolute; top: -8px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 6px; color: var(--gold2); letter-spacing: 4px;
+}
+@keyframes emblemPulse {
+  0%,100% { box-shadow: var(--shadow-gold); }
+  50% { box-shadow: 0 0 30px rgba(245,197,24,0.5), 0 0 80px rgba(245,197,24,0.15); }
+}
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Title block */
+.hdr-title { flex: 1; }
+.hdr-title h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 5vw, 36px);
+  letter-spacing: 5px;
+  color: var(--text-head);
+  line-height: 1;
+  text-shadow: 0 2px 20px rgba(245,197,24,0.3);
+}
+.hdr-title .sub {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+.hdr-clock {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 11px;
+  color: var(--green-bright);
+  letter-spacing: 2px;
+  margin-top: 6px;
+  text-shadow: 0 0 8px var(--green-glow);
+}
+
+/* Rank display */
+.rank-display {
+  text-align: right;
+  flex-shrink: 0;
+}
+.rank-tag {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; letter-spacing: 3px;
+  color: var(--text-muted); text-transform: uppercase;
+}
+.rank-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(14px, 3vw, 20px);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-shadow: var(--shadow-gold);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.rank-stars {
+  font-size: 13px;
+  color: var(--gold2);
+  letter-spacing: 3px;
+  margin-top: 3px;
+}
+
+/* XP Bar */
+.xp-wrap { margin-top: 14px; }
+.xp-meta {
+  display: flex; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.xp-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 3px;
+  color: var(--gold);
+}
+.xp-val {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 11px;
+  color: var(--text-body);
+}
+.xp-track {
+  height: 18px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.xp-bar {
+  height: 100%;
+  background: linear-gradient(90deg,
+    var(--green2) 0%,
+    var(--green-bright) 40%,
+    var(--gold) 70%,
+    var(--gold) 100%
+  );
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.23,1,0.32,1);
+  min-width: 6px;
+  position: relative;
+}
+.xp-bar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg, transparent, transparent 16px,
+    rgba(255,255,255,0.08) 16px, rgba(255,255,255,0.08) 18px
+  );
+}
+.xp-bar-shine {
+  position: absolute; top: 0; left: 0; right: 0; height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent);
+  border-radius: 3px 3px 0 0;
+  pointer-events: none;
+}
+.xp-track-grid {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    90deg, transparent, transparent 24%,
+    rgba(255,255,255,0.04) 24%, rgba(255,255,255,0.04) 25%
+  );
+  pointer-events: none;
+}
+
+/* Next rank preview */
+.rank-preview {
+  display: flex; justify-content: space-between; margin-top: 8px;
+}
+.rp-item {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; letter-spacing: 1px; color: var(--text-muted);
+}
+.rp-item span { color: var(--text-body); }
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+.nav {
+  display: flex; gap: 6px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.ntab {
+  flex: 1; min-width: 70px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 10px 6px 8px;
+  color: var(--text-body);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer; text-align: center;
+  transition: all 0.25s;
+  white-space: nowrap;
+  user-select: none;
+}
+.ntab:hover {
+  border-color: var(--border2);
+  color: var(--text-body);
+  background: var(--surface2);
+}
+.ntab.active {
+  background: linear-gradient(160deg, #2a2200, #1e1800);
+  border-color: var(--gold2);
+  color: var(--gold);
+  box-shadow: 0 0 16px rgba(245,197,24,0.15), inset 0 1px 0 rgba(245,197,24,0.1);
+}
+.ntab-icon { font-size: 16px; display: block; margin-bottom: 3px; }
+
+/* ══════════════════════════════════════
+   PAGE SYSTEM
+══════════════════════════════════════ */
+.page { display: none; animation: pgIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes pgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ══════════════════════════════════════
+   TODAY — ACTIVITY CARDS
+══════════════════════════════════════ */
+.act-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.act-card {
+  background: linear-gradient(160deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px 14px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.act-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+  border-radius: 10px 0 0 10px;
+  background: var(--act-color, var(--gold2));
+}
+.act-card.complete {
+  border-color: #4a7c3f;
+  box-shadow: 0 0 20px rgba(90,138,58,0.15);
+}
+.act-card.complete::before { background: var(--green-bright); }
+
+.act-status {
+  position: absolute; top: 10px; right: 10px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 7px; letter-spacing: 2px;
+  padding: 2px 7px; border-radius: 20px;
+  background: #2a2418;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.act-card.complete .act-status {
+  background: #253d18;
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+}
+
+.act-icon-wrap {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.act-icon { font-size: 26px; line-height: 1; }
+.act-info-head { }
+.act-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 3px;
+  color: var(--text-head); line-height: 1;
+}
+.act-rate {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; color: var(--gold2); letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* Progress ring or bar */
+.act-prog-wrap { margin-bottom: 12px; }
+.act-prog-track {
+  height: 8px;
+  background: var(--surface3);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border2);
+}
+.act-prog-fill {
+  height: 100%; border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.23,1,0.32,1);
+  min-width: 0;
+  background: var(--act-color, var(--gold));
+  position: relative;
+}
+.act-prog-fill::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+  border-radius: 4px;
+}
+.act-prog-text {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; color: var(--text-muted); letter-spacing: 1px;
+  margin-top: 5px; text-align: right;
+}
+
+/* Input row */
+.act-input-row {
+  display: flex; gap: 8px; align-items: center;
+}
+.act-input {
+  flex: 1;
+  background: #3a3322;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--text-head);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 16px; font-weight: 600;
+  padding: 8px 10px; text-align: center;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.act-input:focus {
+  border-color: var(--gold2);
+  box-shadow: 0 0 12px rgba(245,197,24,0.2);
+}
+.act-input::placeholder { color: var(--text-muted); font-size: 12px; }
+
+.act-btn {
+  background: var(--act-gradient, linear-gradient(160deg, #d4a017, #8a6000));
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 2px;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  white-space: nowrap;
+}
+.act-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.act-btn:active { transform: scale(0.96) translateY(0); }
+
+/* ══════════════════════════════════════
+   STATUS ROW
+══════════════════════════════════════ */
+.status-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 14px;
+}
+.stat-chip {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; letter-spacing: 1px;
+  color: var(--text-body);
+  display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s;
+}
+.stat-chip.streak-hot {
+  border-color: #995500;
+  color: var(--saffron);
+  background: #3a2200;
+  box-shadow: 0 0 12px rgba(255,140,0,0.2);
+  animation: streakPulse 2s ease-in-out infinite;
+}
+.stat-chip.streak-fire {
+  border-color: #992200;
+  color: #ff6030;
+  background: #3a1400;
+  box-shadow: 0 0 16px rgba(255,60,0,0.3);
+  animation: streakPulse 1.2s ease-in-out infinite;
+}
+@keyframes streakPulse {
+  0%,100% { box-shadow: 0 0 12px rgba(255,140,0,0.2); }
+  50% { box-shadow: 0 0 24px rgba(255,140,0,0.5); }
+}
+
+/* ══════════════════════════════════════
+   CALENDAR
+══════════════════════════════════════ */
+.cal-month-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px; letter-spacing: 5px;
+  color: var(--gold);
+  text-align: center; margin-bottom: 12px;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-dow {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; color: var(--text-muted);
+  text-align: center; padding: 4px 0;
+  letter-spacing: 1px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--text-body);
+  position: relative;
+  transition: all 0.2s;
+}
+.cal-day.empty { background: transparent; border-color: transparent; }
+.cal-day.has-data {
+  border-color: #3d6630;
+  background: #252f1a;
+  color: var(--text-body);
+}
+.cal-day.has-data.good {
+  border-color: #8a7010;
+  background: #2e2810;
+  color: var(--gold);
+}
+.cal-day.has-data.perfect {
+  border-color: var(--green-bright);
+  background: #1e3312;
+  color: var(--green-bright);
+  box-shadow: 0 0 8px rgba(57,255,20,0.2);
+}
+.cal-day.today {
+  border-color: var(--gold);
+  background: #332c0c;
+  color: var(--gold);
+  box-shadow: 0 0 10px rgba(245,197,24,0.25);
+  font-weight: 600;
+}
+.cal-dot {
+  position: absolute; bottom: 2px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--gold2);
+}
+
+/* ══════════════════════════════════════
+   MISSIONS (CHALLENGES)
+══════════════════════════════════════ */
+.missions-header {
+  background: linear-gradient(160deg, #2a1e00, #3a2a00);
+  border: 1px solid var(--chal-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative; overflow: hidden;
+}
+.missions-header::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--chal-gold), transparent);
+  animation: chalGlow 2.5s ease-in-out infinite;
+}
+@keyframes chalGlow { 0%,100%{opacity:.3;} 50%{opacity:1;} }
+.missions-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 5px;
+  color: var(--chal-gold);
+  margin-bottom: 4px;
+}
+.missions-sub {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; letter-spacing: 2px;
+  color: var(--text-muted); line-height: 1.8;
+}
+.missions-refresh {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--green-bright);
+  margin-top: 6px; letter-spacing: 1px;
+}
+
+.mission-card {
+  background: linear-gradient(160deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex; gap: 14px; align-items: flex-start;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.mission-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--diff-color, var(--green2));
+  border-radius: 10px 0 0 10px;
+}
+.mission-card.claimed {
+  border-color: #7a6010;
+  background: linear-gradient(160deg, #2e2810, var(--bg3));
+}
+.mission-icon-wrap {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.mission-body { flex: 1; min-width: 0; }
+.diff-badge {
+  display: inline-block;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; letter-spacing: 2px;
+  padding: 2px 8px; border-radius: 20px;
+  margin-bottom: 5px;
+  background: #28221a;
+  border: 1px solid var(--diff-color, var(--green2));
+  color: var(--diff-color, var(--green2));
+}
+.mission-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 2px;
+  color: var(--text-head); line-height: 1.1;
+  margin-bottom: 4px;
+}
+.mission-desc {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; letter-spacing: 0.5px;
+  color: var(--text-muted); line-height: 1.6;
+  margin-bottom: 8px;
+}
+.mission-prog-track {
+  height: 5px; background: #2a2418;
+  border-radius: 3px; overflow: hidden; margin-bottom: 8px;
+}
+.mission-prog-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--diff-color, var(--green2)), rgba(255,255,255,0.4));
+  transition: width 0.5s ease;
+}
+.mission-claim-btn {
+  background: linear-gradient(135deg, #3a2800, #5a4000);
+  border: 1px solid var(--chal-gold);
+  border-radius: 6px;
+  color: var(--chal-gold);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 2px;
+  padding: 7px 16px; cursor: pointer;
+  transition: all 0.2s; text-transform: uppercase;
+}
+.mission-claim-btn:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgba(255,170,0,0.4);
+  background: linear-gradient(135deg, #5a4000, #7a5800);
+}
+.mission-claim-btn:disabled {
+  opacity: 0.35; cursor: not-allowed;
+  border-color: var(--border2); color: var(--text-muted);
+}
+.mission-claim-btn.ready {
+  animation: claimPulse 2s ease-in-out infinite;
+}
+@keyframes claimPulse {
+  0%,100% { box-shadow: none; }
+  50% { box-shadow: 0 0 20px rgba(255,170,0,0.5); }
+}
+.mission-collected {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--gold); letter-spacing: 2px;
+  margin-top: 4px;
+}
+.mission-reward-badge {
+  flex-shrink: 0; text-align: right;
+  min-width: 70px;
+}
+.reward-xp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; line-height: 1;
+  color: var(--chal-gold);
+  text-shadow: 0 0 15px rgba(255,170,0,0.5);
+}
+.reward-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; letter-spacing: 2px;
+  color: var(--text-muted);
+}
+
+/* Mission history */
+.hist-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hist-row:last-child { border-bottom: none; }
+.hist-left { display: flex; align-items: center; gap: 10px; }
+.hist-icon { font-size: 18px; }
+.hist-info { }
+.hist-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; font-weight: 600;
+  color: var(--text-body);
+}
+.hist-date {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; color: var(--text-muted); letter-spacing: 1px;
+}
+.hist-xp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; color: var(--chal-gold);
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════════════
+   RANK PAGE
+══════════════════════════════════════ */
+.rank-intro {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; letter-spacing: 2px;
+  color: var(--text-body); line-height: 1.8;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  border-left: 3px solid var(--gold2);
+}
+
+.rank-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.rank-item.current {
+  border-color: var(--gold2);
+  background: linear-gradient(135deg, #2e2810, var(--bg3));
+  box-shadow: 0 0 24px rgba(245,197,24,0.12);
+}
+.rank-item.current::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--gold), var(--saffron));
+}
+.rank-item.achieved { border-color: #3d6630; }
+.rank-item.achieved::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--green2);
+}
+.rank-icon-box {
+  width: 44px; height: 44px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.rank-item.current .rank-icon-box {
+  border-color: var(--gold2);
+  background: #2e2810;
+  box-shadow: 0 0 12px rgba(245,197,24,0.2);
+}
+.rank-text { flex: 1; }
+.rank-item-name {
+  font-family: 'Cinzel', serif;
+  font-size: 15px; font-weight: 700;
+  color: var(--text-body); letter-spacing: 1px;
+}
+.rank-item.current .rank-item-name { color: var(--gold); }
+.rank-item-stars { font-size: 11px; color: var(--gold2); letter-spacing: 3px; margin-top: 2px; }
+.rank-here { font-family: 'Source Code Pro', monospace; font-size: 8px; color: var(--gold); letter-spacing: 3px; margin-top: 3px; }
+.rank-xp-req {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 11px; color: var(--text-muted);
+  text-align: right; flex-shrink: 0;
+}
+.rank-check {
+  width: 24px; text-align: center; font-size: 14px; flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   MEDALS / BADGES
+══════════════════════════════════════ */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+}
+.badge-card {
+  background: linear-gradient(160deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s;
+}
+.badge-card.earned {
+  border-color: var(--gold2);
+  box-shadow: 0 0 16px rgba(245,197,24,0.15);
+}
+.badge-card.locked {
+  opacity: 0.3;
+  filter: grayscale(0.8);
+}
+.badge-ico { font-size: 30px; margin-bottom: 7px; display: block; }
+.badge-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 11px; font-weight: 600;
+  color: var(--text-body); line-height: 1.3;
+  margin-bottom: 3px;
+}
+.badge-req {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; color: var(--text-muted); line-height: 1.4;
+}
+.badge-earned-mark {
+  position: absolute; top: 6px; right: 8px;
+  font-size: 11px; color: var(--gold);
+}
+
+/* ══════════════════════════════════════
+   ANALYTICS
+══════════════════════════════════════ */
+.period-row {
+  display: flex; gap: 8px; margin-bottom: 16px;
+}
+.period-btn {
+  padding: 7px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px; letter-spacing: 2px;
+  cursor: pointer; transition: all 0.2s;
+}
+.period-btn.active {
+  background: linear-gradient(135deg, #2a2200, #1e1800);
+  border-color: var(--gold2);
+  color: var(--gold);
+  box-shadow: 0 0 12px rgba(245,197,24,0.12);
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 10px; margin-bottom: 16px;
+}
+.stat-box {
+  background: linear-gradient(160deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2);
+  border-radius: 10px; padding: 16px 14px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.stat-box::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+  opacity: 0.5;
+}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(245,197,24,0.4);
+}
+.stat-lbl {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; letter-spacing: 2px; color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.pb-strip {
+  background: linear-gradient(90deg, #2e2810, #26220e);
+  border: 1px solid #6b5500;
+  border-radius: 8px; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.pb-icon { font-size: 20px; }
+.pb-text {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--gold); letter-spacing: 1px; line-height: 1.6;
+}
+
+.chart-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 10px; padding: 16px;
+  margin-bottom: 12px;
+}
+.chart-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; letter-spacing: 3px;
+  color: var(--text-muted); margin-bottom: 14px;
+}
+.bar-chart {
+  display: flex; align-items: flex-end;
+  gap: 5px; height: 110px;
+}
+.bc-col {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+  height: 100%; justify-content: flex-end;
+}
+.bc-bar {
+  width: 100%;
+  background: linear-gradient(180deg, var(--gold), rgba(90,138,58,0.8));
+  border-radius: 3px 3px 0 0;
+  min-height: 3px;
+  transition: height 0.6s ease;
+  position: relative;
+}
+.bc-bar::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 40%;
+  background: rgba(255,255,255,0.12);
+  border-radius: 3px 3px 0 0;
+}
+.bc-lbl {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 7px; color: var(--text-muted);
+  text-align: center; line-height: 1.4;
+}
+
+.act-breakdown { display: flex; flex-direction: column; gap: 10px; }
+.ab-row { display: flex; align-items: center; gap: 12px; }
+.ab-label {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-body);
+  width: 90px; flex-shrink: 0;
+  display: flex; align-items: center; gap: 6px;
+}
+.ab-track {
+  flex: 1; height: 10px;
+  background: var(--surface3);
+  border-radius: 5px; overflow: hidden;
+  border: 1px solid var(--border2);
+}
+.ab-fill {
+  height: 100%; border-radius: 5px;
+  transition: width 0.7s ease;
+  position: relative;
+}
+.ab-fill::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+  border-radius: 5px;
+}
+.ab-val {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--text-body);
+  width: 42px; text-align: right; flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   MISSION LOG
+══════════════════════════════════════ */
+.log-textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text-head);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px; line-height: 1.6;
+  padding: 12px 14px;
+  resize: vertical; min-height: 90px;
+  outline: none; margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.log-textarea:focus {
+  border-color: var(--gold2);
+  box-shadow: 0 0 12px rgba(245,197,24,0.15);
+}
+.log-textarea::placeholder { color: var(--text-muted); }
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--green2), #3a6030);
+  border: 1px solid #4a7c3f;
+  border-radius: 8px;
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px; letter-spacing: 3px;
+  padding: 12px 20px; cursor: pointer;
+  transition: all 0.2s;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  margin-bottom: 16px;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #6a9a50, #4a7c40);
+  box-shadow: var(--shadow-green);
+}
+
+.log-entry {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--green2);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.log-entry-date {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; color: var(--gold2); letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.log-entry-text {
+  font-size: 14px; color: var(--text-body); line-height: 1.6;
+}
+
+/* ══════════════════════════════════════
+   SETTINGS
+══════════════════════════════════════ */
+.goal-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.goal-row:last-child { border-bottom: none; }
+.goal-label {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--text-body);
+}
+.goal-input {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  color: var(--text-head);
+  font-family: 'Source Code Pro', monospace;
+  font-size: 16px; font-weight: 600;
+  padding: 7px 12px; width: 90px;
+  text-align: center; outline: none;
+  transition: border-color 0.2s;
+}
+.goal-input:focus { border-color: var(--gold2); }
+
+.dossier-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.dossier-row:last-child { border-bottom: none; }
+.dossier-key {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--text-muted); letter-spacing: 2px;
+}
+.dossier-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 700; color: var(--text-head);
+}
+
+.danger-btn {
+  background: linear-gradient(135deg, #3a0000, #5a1010);
+  border: 1px solid #7a2a20;
+  border-radius: 8px; color: #ff6060;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 2px;
+  padding: 10px 20px; cursor: pointer;
+  transition: all 0.2s;
+}
+.danger-btn:hover {
+  background: linear-gradient(135deg, #5a0000, #7a2020);
+  box-shadow: 0 0 16px rgba(192,57,43,0.3);
+}
+
+/* ══════════════════════════════════════
+   DIVIDER
+══════════════════════════════════════ */
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 16px 0;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2), transparent);
+}
+.divider span {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 8px; letter-spacing: 3px; color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════
+   TOAST NOTIFICATIONS
+══════════════════════════════════════ */
+.toast-wrap {
+  position: fixed; top: 16px; right: 14px;
+  z-index: 99999; display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none; width: 280px;
+}
+.toast {
+  background: linear-gradient(160deg, var(--surface2), var(--bg3));
+  border: 1px solid var(--border2);
+  border-radius: 10px; padding: 12px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  animation: toastIn 0.4s cubic-bezier(0.23,1,0.32,1);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.toast.out { animation: toastOut 0.3s ease forwards; }
+@keyframes toastIn { from{transform:translateX(110%);opacity:0;} to{transform:none;opacity:1;} }
+@keyframes toastOut { from{transform:none;opacity:1;} to{transform:translateX(110%);opacity:0;} }
+.toast-ico { font-size: 20px; flex-shrink: 0; }
+.toast-body { }
+.toast-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 2px; color: var(--text-head);
+}
+.toast-msg {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 9px; color: var(--text-muted); letter-spacing: 1px; margin-top: 2px;
+}
+
+/* ══════════════════════════════════════
+   MODALS
+══════════════════════════════════════ */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 99998;
+  background: rgba(0,0,0,0.92);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+.modal-bg.hidden { display: none; }
+
+/* Level up modal */
+.levelup-box {
+  background: linear-gradient(160deg, #2e2810, #3a3218);
+  border: 2px solid var(--gold2);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  max-width: 360px; width: 100%;
+  box-shadow: 0 0 60px rgba(245,197,24,0.25), 0 20px 60px rgba(0,0,0,0.6);
+  animation: modalPop 0.5s cubic-bezier(0.23,1,0.32,1);
+  position: relative; overflow: hidden;
+}
+.levelup-box::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green2), var(--gold), var(--saffron));
+}
+@keyframes modalPop {
+  from{transform:scale(0.6) rotate(-8deg);opacity:0;}
+  to{transform:none;opacity:1;}
+}
+.lu-icon {
+  font-size: 70px; display: block; margin-bottom: 10px;
+  animation: luFloat 2s ease-in-out infinite;
+}
+@keyframes luFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+.lu-promo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; letter-spacing: 6px;
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(245,197,24,0.5);
+  margin-bottom: 6px;
+}
+.lu-rank-name {
+  font-family: 'Cinzel', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--text-head); margin-bottom: 14px;
+}
+.lu-msg {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px; color: var(--text-muted);
+  line-height: 1.6; margin-bottom: 12px;
+}
+.lu-perk {
+  background: #2a2410;
+  border: 1px solid #6b5500;
+  border-radius: 8px; padding: 10px 14px;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--gold2); letter-spacing: 1px;
+  text-align: left; margin-bottom: 20px; line-height: 1.6;
+}
+.lu-ack-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #3a2800, #6a4a00);
+  border: 1px solid var(--gold2);
+  border-radius: 8px; color: var(--gold);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px; letter-spacing: 3px;
+  padding: 13px; cursor: pointer;
+  transition: all 0.2s;
+}
+.lu-ack-btn:hover { box-shadow: 0 0 20px rgba(245,197,24,0.3); }
+
+/* Claim modal */
+.claim-box {
+  background: linear-gradient(160deg, #2a1e00, #3a2c00);
+  border: 2px solid var(--chal-gold);
+  border-radius: 16px; padding: 32px 28px;
+  text-align: center; max-width: 320px; width: 100%;
+  box-shadow: 0 0 60px rgba(255,170,0,0.25), 0 20px 60px rgba(0,0,0,0.6);
+  animation: modalPop 0.5s cubic-bezier(0.23,1,0.32,1);
+}
+.claim-ico { font-size: 60px; display: block; margin-bottom: 10px; animation: luFloat 2s ease-in-out infinite; }
+.claim-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 5px; color: var(--chal-gold); margin-bottom: 8px;
+}
+.claim-xp {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px; color: var(--chal-gold);
+  text-shadow: 0 0 30px rgba(255,170,0,0.6);
+  line-height: 1; margin-bottom: 6px;
+}
+.claim-name {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px; color: var(--text-muted);
+  letter-spacing: 2px; margin-bottom: 20px;
+}
+.claim-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #4a3200, #7a5800);
+  border: 1px solid var(--chal-gold);
+  border-radius: 8px; color: var(--chal-gold);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px; letter-spacing: 3px;
+  padding: 13px; cursor: pointer;
+  transition: all 0.2s;
+}
+.claim-btn:hover { box-shadow: 0 0 24px rgba(255,170,0,0.35); }
+
+/* ══════════════════════════════════════
+   UTILITY
+══════════════════════════════════════ */
+.mb-12 { margin-bottom: 12px; }
+.mb-14 { margin-bottom: 14px; }
+.flex-col { display: flex; flex-direction: column; gap: 6px; }
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+input[type=number] { -moz-appearance: textfield; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px){
+  .act-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hdr-title h1 { font-size: 20px; }
+  .emblem { width: 52px; height: 52px; font-size: 24px; }
+  .badges-grid { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toasts"></div>
+
+<!-- LEVEL UP MODAL -->
+<div class="modal-bg hidden" id="luModal">
+  <div class="levelup-box">
+    <span class="lu-icon" id="luIcon">🎖️</span>
+    <div class="lu-promo">PROMOTION!</div>
+    <div class="lu-rank-name" id="luRankName">Captain</div>
+    <div class="lu-msg" id="luMsg"></div>
+    <div class="lu-perk" id="luPerk"></div>
+    <button class="lu-ack-btn" onclick="closeLU()">⚡ ACKNOWLEDGE ORDER</button>
+  </div>
+</div>
+
+<!-- CLAIM MODAL -->
+<div class="modal-bg hidden" id="claimModal">
+  <div class="claim-box">
+    <span class="claim-ico">🏆</span>
+    <div class="claim-title">MISSION ACCOMPLISHED!</div>
+    <div class="claim-xp" id="claimXP">+500</div>
+    <div class="claim-name" id="claimName">OPERATION NAME</div>
+    <button class="claim-btn" onclick="closeClaimModal()">⚡ COLLECT REWARD</button>
+  </div>
+</div>
+
+<!-- ════════════════ APP ════════════════ -->
+<div class="app">
+
+  <!-- ─── HEADER ─── -->
+  <div class="header mb-14">
+    <div class="hdr-row1">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="emblem-wrap">
+          <div class="emblem">🪖</div>
+          <div class="emblem-ring"></div>
+        </div>
+        <div class="hdr-title">
+          <h1>COMMAND CENTRE</h1>
+          <div class="sub">INDIAN ARMY · PERSONAL OPS · CLASSIFIED</div>
+          <div class="hdr-clock" id="clock">INITIALISING...</div>
+        </div>
+      </div>
+      <div class="rank-display">
+        <div class="rank-tag">CURRENT RANK</div>
+        <div class="rank-title" id="rankName">LIEUTENANT</div>
+        <div class="rank-stars" id="rankStars">★⚡</div>
+      </div>
+    </div>
+
+    <div class="xp-wrap">
+      <div class="xp-meta">
+        <span class="xp-label">⚡ EXPERIENCE</span>
+        <span class="xp-val" id="xpVal">0 / 8,000 XP</span>
+      </div>
+      <div class="xp-track">
+        <div class="xp-bar" id="xpBar" style="width:0%">
+          <div class="xp-bar-shine"></div>
+        </div>
+        <div class="xp-track-grid"></div>
+      </div>
+      <div class="rank-preview">
+        <div class="rp-item">RANK: <span id="rpCur">Lieutenant</span></div>
+        <div class="rp-item">NEXT: <span id="rpNext">Captain @ 8,000 XP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAV ─── -->
+  <div class="nav mb-14">
+    <div class="ntab active" id="tab-today" onclick="switchTab('today')">
+      <span class="ntab-icon">🎯</span>TODAY
+    </div>
+    <div class="ntab" id="tab-missions" onclick="switchTab('missions')">
+      <span class="ntab-icon">⚔️</span>MISSIONS
+    </div>
+    <div class="ntab" id="tab-ranks" onclick="switchTab('ranks')">
+      <span class="ntab-icon">🏅</span>RANKS
+    </div>
+    <div class="ntab" id="tab-medals" onclick="switchTab('medals')">
+      <span class="ntab-icon">🎖️</span>MEDALS
+    </div>
+    <div class="ntab" id="tab-intel" onclick="switchTab('intel')">
+      <span class="ntab-icon">📊</span>INTEL
+    </div>
+    <div class="ntab" id="tab-log" onclick="switchTab('log')">
+      <span class="ntab-icon">📋</span>LOG
+    </div>
+    <div class="ntab" id="tab-base" onclick="switchTab('base')">
+      <span class="ntab-icon">⚙️</span>BASE
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: TODAY ═══════════ -->
+  <div class="page active" id="page-today">
+
+    <div class="mb-14">
+      <div class="sec-title">📡 Today's Operations</div>
+      <div class="act-grid" id="actGrid"></div>
+    </div>
+
+    <div class="status-row" id="statusRow"></div>
+
+    <div class="card" style="padding:16px;">
+      <div class="sec-title">📅 Field Operations Map</div>
+      <div id="calWrap"></div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ PAGE: MISSIONS ═══════════ -->
+  <div class="page" id="page-missions">
+    <div class="missions-header mb-14">
+      <div class="missions-title">⚔️ DAILY MISSIONS</div>
+      <div class="missions-sub">4 missions refresh every midnight · Complete targets · Claim bonus XP<br>Harder missions grant more XP. Complete them all for maximum gains.</div>
+      <div class="missions-refresh" id="mRefresh">⚡ REFRESHES AT MIDNIGHT</div>
+    </div>
+    <div id="missionList"></div>
+    <div class="card" style="padding:16px;">
+      <div class="sec-title">📜 Mission History</div>
+      <div id="missionHist"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: RANKS ═══════════ -->
+  <div class="page" id="page-ranks">
+    <div class="card" style="padding:16px;">
+      <div class="sec-title">🏅 Officer Rank Progression</div>
+      <div class="rank-intro">
+        You begin your commission as a LIEUTENANT. Every minute of study, meditation, reading and exercise earns XP. Complete daily missions for bonus XP. Rise through 10 ranks to reach the highest honour — FIELD MARSHAL.
+      </div>
+      <div id="rankList"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: MEDALS ═══════════ -->
+  <div class="page" id="page-medals">
+    <div class="card" style="padding:16px;">
+      <div class="sec-title">🎖️ Medals & Decorations</div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: INTEL ═══════════ -->
+  <div class="page" id="page-intel">
+    <div class="card" style="padding:16px;">
+      <div class="sec-title">📊 Intelligence Report</div>
+      <div class="period-row">
+        <button class="period-btn active" onclick="setPeriod('week',this)">7 DAYS</button>
+        <button class="period-btn" onclick="setPeriod('month',this)">30 DAYS</button>
+        <button class="period-btn" onclick="setPeriod('all',this)">ALL TIME</button>
+      </div>
+      <div id="pbStrip"></div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num" id="stXP">0</div><div class="stat-lbl">TOTAL XP</div></div>
+        <div class="stat-box"><div class="stat-num" id="stDays">0</div><div class="stat-lbl">DAYS ACTIVE</div></div>
+        <div class="stat-box"><div class="stat-num" id="stStreak">0</div><div class="stat-lbl">BEST STREAK</div></div>
+        <div class="stat-box"><div class="stat-num" id="stGoal">0%</div><div class="stat-lbl">GOAL HIT RATE</div></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">◆ DAILY XP — LAST 7 DAYS</div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-label">◆ ACTIVITY BREAKDOWN (HOURS)</div>
+        <div class="act-breakdown" id="actBreak"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: LOG ═══════════ -->
+  <div class="page" id="page-log">
+    <div class="card" style="padding:16px;">
+      <div class="sec-title">📋 Mission Log</div>
+      <div class="flbl" style="font-family:'Source Code Pro',monospace;font-size:9px;color:var(--text-muted);letter-spacing:2px;margin-bottom:8px;">FIELD REPORT</div>
+      <textarea class="log-textarea" id="logText" placeholder="Record your progress, victories, reflections and goals for today..."></textarea>
+      <button class="btn-primary" onclick="saveLog()">📝 FILE REPORT</button>
+      <div class="divider"><span>◆ PAST ENTRIES ◆</span></div>
+      <div id="logList" style="max-height:340px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PAGE: BASE ═══════════ -->
+  <div class="page" id="page-base">
+    <div class="card" style="padding:16px;" class="mb-14">
+      <div class="sec-title">🎯 Daily Targets</div>
+      <div id="goalsEdit"></div>
+      <button class="btn-primary" onclick="saveGoals()" style="margin-top:14px;">💾 SAVE TARGETS</button>
+    </div>
+    <div class="card" style="padding:16px;margin-top:12px;">
+      <div class="sec-title">📊 Soldier Dossier</div>
+      <div id="dossier"></div>
+    </div>
+    <div class="card" style="padding:16px;margin-top:12px;border-color:#6b2020;">
+      <div class="sec-title" style="color:var(--red2);">⚠️ Danger Zone</div>
+      <p style="font-family:'Source Code Pro',monospace;font-size:10px;color:var(--text-muted);letter-spacing:1px;line-height:1.8;margin-bottom:14px;">
+        Resets today's activity log only. All historical data, XP, ranks, medals and mission history are permanently preserved on your device.
+      </p>
+      <button class="danger-btn" onclick="resetToday()">🔄 RESET TODAY'S LOG</button>
+    </div>
+  </div>
+
+</div><!-- end .app -->
+
+<script>
+// ═══════════════════════════════════════════
+//  PERSISTENCE
+// ═══════════════════════════════════════════
+const SK = 'armyCmdV5';
+function load(){try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r);}catch(e){}return dflt();}
+function save(){localStorage.setItem(SK,JSON.stringify(S));}
+function dflt(){return{totalXP:0,goals:{study:120,meditation:60,reading:60,exercise:60},daily:{},badges:[],bestStreak:0,logs:[],claimed:{},chHist:[]};}
+let S = load();
+
+// ═══════════════════════════════════════════
+//  ACTIVITY DEFINITIONS
+// ═══════════════════════════════════════════
+const ACTS = [
+  {id:'study',      name:'STUDY',      icon:'📚', xpPer:2,   color:'#4a8fff', gradient:'linear-gradient(135deg,#2a4a8a,#4a8fff)'},
+  {id:'meditation', name:'MEDITATION', icon:'🧘', xpPer:3,   color:'#a855f7', gradient:'linear-gradient(135deg,#5a1a8a,#a855f7)'},
+  {id:'reading',    name:'READING',    icon:'📖', xpPer:1.5, color:'#f97316', gradient:'linear-gradient(135deg,#8a3a00,#f97316)'},
+  {id:'exercise',   name:'EXERCISE',   icon:'💪', xpPer:2.5, color:'#22c55e', gradient:'linear-gradient(135deg,#0a5a2a,#22c55e)'},
+];
+
+// ═══════════════════════════════════════════
+//  RANKS (start at Lieutenant)
+// ═══════════════════════════════════════════
+const RANKS = [
+  {name:'Lieutenant',    icon:'🎯',stars:'★⚡',     xpReq:0,     msg:'Your commission is confirmed. Lead from the front.',perk:'🎖️ Daily missions unlocked. Track your progress and earn bonus XP every day.'},
+  {name:'Captain',       icon:'🔱',stars:'★★⚡',    xpReq:8000,  msg:'You now command a company. Your soldiers look to you for leadership and resolve.',perk:'🎯 Hard-tier missions now available. Greater challenge, greater reward.'},
+  {name:'Major',         icon:'👑',stars:'★★★⚡',   xpReq:20000, msg:'Staff officer. Strategy is now your most powerful weapon.',perk:'⚡ Elite challenge tier unlocked. Only the best attempt these.'},
+  {name:'Lt. Colonel',   icon:'🦅',stars:'🌟🌟',    xpReq:38000, msg:'Battalion command. Excellence is not expected — it is demanded.',perk:'📊 Advanced Intel analytics unlocked.'},
+  {name:'Colonel',       icon:'🦁',stars:'🌟🌟🌟',  xpReq:62000, msg:'Regimental command. A name feared and deeply respected.',perk:'🏆 Hall of Records access unlocked.'},
+  {name:'Brigadier',     icon:'⭐',stars:'⭐⭐',    xpReq:95000, msg:'Brigade commander. Your tactical genius is recognized across the corps.',perk:'🎖️ Brigadier\'s Medal of Excellence awarded.'},
+  {name:'Major General', icon:'🎗️',stars:'⭐⭐⭐',  xpReq:140000,msg:'Divisional command. The entire army honours your sustained discipline.',perk:'📜 General\'s Citation of Valour awarded.'},
+  {name:'Lt. General',   icon:'🏅',stars:'⭐⭐⭐⭐', xpReq:200000,msg:'Corps commander. A living legend of personal discipline and sacrifice.',perk:'🌟 Hall of Honour permanent entry.'},
+  {name:'General',       icon:'🇮🇳',stars:'🌟⭐⭐⭐⭐',xpReq:300000,msg:'Chief of Army Staff. You have reached the pinnacle of field command.',perk:'🏆 Supreme Commander status conferred.'},
+  {name:'Field Marshal', icon:'🏆',stars:'🏆🌟',   xpReq:500000,msg:'The rarest honour in the Indian Army. You are an immortal legend.',perk:'⭐ Field Marshal — your name is written in history forever.'},
+];
+
+// ═══════════════════════════════════════════
+//  CHALLENGE POOL
+// ═══════════════════════════════════════════
+const DIFF_COLORS = {easy:'#22c55e',medium:'#f97316',hard:'#ef4444',elite:'#f5c518'};
+const CPOOL = [
+  {id:'e1',name:'First Briefing',    icon:'📚',diff:'easy',  xp:100,desc:'Study for at least 60 min',                              chk:d=>(d.study||0)>=60},
+  {id:'e2',name:'Morning Zen',       icon:'🧘',diff:'easy',  xp:80, desc:'Meditate for at least 20 min',                           chk:d=>(d.meditation||0)>=20},
+  {id:'e3',name:'PT Drill',          icon:'💪',diff:'easy',  xp:90, desc:'Exercise for at least 30 min',                           chk:d=>(d.exercise||0)>=30},
+  {id:'e4',name:'Field Manual',      icon:'📖',diff:'easy',  xp:75, desc:'Read for at least 30 min',                               chk:d=>(d.reading||0)>=30},
+  {id:'e5',name:'Boots On Ground',   icon:'🥾',diff:'easy',  xp:100,desc:'Log any single activity for 60+ min',                    chk:d=>Math.max(d.study||0,d.meditation||0,d.reading||0,d.exercise||0)>=60},
+  {id:'m1',name:'War Room Session',  icon:'🗺️',diff:'medium',xp:200,desc:'Study for 2 hours (120 min)',                            chk:d=>(d.study||0)>=120},
+  {id:'m2',name:'Inner Fortress',    icon:'☮️',diff:'medium',xp:180,desc:'Meditate for 45+ min',                                   chk:d=>(d.meditation||0)>=45},
+  {id:'m3',name:'Full Deployment',   icon:'🎯',diff:'medium',xp:250,desc:'Log all 4 activities today (any amount)',                 chk:d=>(d.study||0)>0&&(d.meditation||0)>0&&(d.reading||0)>0&&(d.exercise||0)>0},
+  {id:'m4',name:'Iron Regiment',     icon:'🏋️',diff:'medium',xp:220,desc:'Exercise for 60 min',                                    chk:d=>(d.exercise||0)>=60},
+  {id:'m5',name:'Scholar-Soldier',   icon:'🎓',diff:'medium',xp:200,desc:'Study 90 min + Read 30 min',                             chk:d=>(d.study||0)>=90&&(d.reading||0)>=30},
+  {id:'m6',name:'Mind & Body',       icon:'⚡',diff:'medium',xp:210,desc:'Meditate 30 min + Exercise 45 min',                      chk:d=>(d.meditation||0)>=30&&(d.exercise||0)>=45},
+  {id:'h1',name:'Command Post',      icon:'🧠',diff:'hard',  xp:400,desc:'Study for 3 hours (180 min)',                            chk:d=>(d.study||0)>=180},
+  {id:'h2',name:'Operation Scholar', icon:'🏅',diff:'hard',  xp:500,desc:'Study 5 hrs (300 min) + Meditate 60 min',                chk:d=>(d.study||0)>=300&&(d.meditation||0)>=60},
+  {id:'h3',name:'Total War',         icon:'⚔️',diff:'hard',  xp:600,desc:'Hit ALL daily targets for every activity',               chk:(d,g)=>(d.study||0)>=(g.study||120)&&(d.meditation||0)>=(g.meditation||60)&&(d.reading||0)>=(g.reading||60)&&(d.exercise||0)>=(g.exercise||60)},
+  {id:'h4',name:'Blitz Day',         icon:'💥',diff:'hard',  xp:450,desc:'Earn 700+ base XP in a single day',                      chk:d=>(d.xp||0)>=700},
+  {id:'h5',name:'Warrior-Scholar',   icon:'🦁',diff:'hard',  xp:480,desc:'Study 150 min + Exercise 90 min',                        chk:d=>(d.study||0)>=150&&(d.exercise||0)>=90},
+  {id:'x1',name:'Field Marshal Mode',icon:'🏆',diff:'elite', xp:800,desc:'Study 5h + Meditate 1h + Exercise 1h + Read 1h',        chk:d=>(d.study||0)>=300&&(d.meditation||0)>=60&&(d.exercise||0)>=60&&(d.reading||0)>=60},
+  {id:'x2',name:'Iron Curtain',      icon:'🛡️',diff:'elite', xp:700,desc:'Study 4h + all others 1h each',                          chk:d=>(d.study||0)>=240&&(d.meditation||0)>=60&&(d.exercise||0)>=60&&(d.reading||0)>=60},
+  {id:'x3',name:'Full Spectrum Ops', icon:'🌟',diff:'elite', xp:750,desc:'500 base XP + all 4 activities logged',                  chk:d=>(d.xp||0)>=500&&(d.study||0)>0&&(d.meditation||0)>0&&(d.reading||0)>0&&(d.exercise||0)>0},
+];
+
+// ═══════════════════════════════════════════
+//  BADGES
+// ═══════════════════════════════════════════
+const BADGES = [
+  {id:'b1', name:'First Duty',        icon:'🎖️',req:'Log any activity',               chk:s=>s.totalXP>0},
+  {id:'b2', name:'Scholar',           icon:'📚',req:'5 hrs study total',               chk:s=>totMin(s,'study')>=300},
+  {id:'b3', name:'Inner Peace',       icon:'☮️',req:'10 meditation days',               chk:s=>cntDays(s,'meditation')>=10},
+  {id:'b4', name:'Iron Will',         icon:'💪',req:'7 days exercise',                 chk:s=>cntDays(s,'exercise')>=7},
+  {id:'b5', name:'Consistent',        icon:'🔥',req:'3-day streak',                    chk:s=>s.bestStreak>=3},
+  {id:'b6', name:'Unstoppable',       icon:'⚡',req:'7-day streak',                    chk:s=>s.bestStreak>=7},
+  {id:'b7', name:'Fortnight Force',   icon:'🔱',req:'14-day streak',                   chk:s=>s.bestStreak>=14},
+  {id:'b8', name:'Legend',            icon:'🌟',req:'30-day streak',                   chk:s=>s.bestStreak>=30},
+  {id:'b9', name:'Battle-Hardened',   icon:'🛡️',req:'1,000 XP earned',                chk:s=>s.totalXP>=1000},
+  {id:'b10',name:'War Hero',          icon:'🏅',req:'5,000 XP earned',                chk:s=>s.totalXP>=5000},
+  {id:'b11',name:'Decorated Soldier', icon:'🏆',req:'10,000 XP earned',               chk:s=>s.totalXP>=10000},
+  {id:'b12',name:'Living Legend',     icon:'🌟',req:'50,000 XP earned',               chk:s=>s.totalXP>=50000},
+  {id:'b13',name:'Full Operation',    icon:'🎯',req:'All 4 activities in one day',     chk:s=>any4(s)},
+  {id:'b14',name:'Bibliophile',       icon:'📖',req:'20 reading days',                 chk:s=>cntDays(s,'reading')>=20},
+  {id:'b15',name:'Master Scholar',    icon:'🎓',req:'50 hrs study total',              chk:s=>totMin(s,'study')>=3000},
+  {id:'b16',name:'Centurion',         icon:'💯',req:'100 active days',                chk:s=>Object.keys(s.daily).length>=100},
+  {id:'b17',name:'Mission Specialist',icon:'⚔️',req:'5 missions complete',             chk:s=>(s.chHist||[]).length>=5},
+  {id:'b18',name:'Ops Commander',     icon:'🗺️',req:'25 missions complete',            chk:s=>(s.chHist||[]).length>=25},
+  {id:'b19',name:'Elite Operator',    icon:'🛡️',req:'Complete 1 Elite mission',        chk:s=>(s.chHist||[]).some(c=>c.diff==='elite')},
+  {id:'b20',name:'Study Machine',     icon:'🧠',req:'100 hrs study total',             chk:s=>totMin(s,'study')>=6000},
+];
+
+// ═══════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════
+const todayKey = ()=> new Date().toISOString().slice(0,10);
+function getTD(){const k=todayKey();if(!S.daily[k])S.daily[k]={study:0,meditation:0,reading:0,exercise:0,xp:0};return S.daily[k];}
+function totMin(s,a){return Object.values(s.daily).reduce((t,d)=>t+(d[a]||0),0);}
+function cntDays(s,a){return Object.values(s.daily).filter(d=>(d[a]||0)>0).length;}
+function any4(s){return Object.values(s.daily).some(d=>d.study>0&&d.meditation>0&&d.reading>0&&d.exercise>0);}
+function getRankIdx(){let i=0;for(let j=RANKS.length-1;j>=0;j--){if(S.totalXP>=RANKS[j].xpReq){i=j;break;}}return i;}
+function getCurRank(){return RANKS[getRankIdx()];}
+function getXPProg(){const i=getRankIdx(),c=RANKS[i],n=RANKS[i+1];if(!n)return{pct:100,needed:0,nextName:'MAX RANK'};const p=S.totalXP-c.xpReq,t=n.xpReq-c.xpReq;return{pct:Math.min(100,(p/t)*100),needed:n.xpReq,nextName:n.name};}
+function calcStreak(){
+  const keys=Object.keys(S.daily).sort().reverse();
+  let st=0,chk=new Date();chk.setHours(0,0,0,0);
+  for(let k of keys){
+    const kd=new Date(k+'T00:00:00');
+    const diff=Math.round((chk-kd)/86400000);
+    if(diff>1)break;
+    if(diff===0||diff===1){const d=S.daily[k];if(d.study>0||d.meditation>0||d.reading>0||d.exercise>0){st++;chk=kd;}else break;}
+  }
+  return st;
+}
+function getDailyChallenges(){
+  const seed=parseInt(todayKey().replace(/-/g,''));
+  const e=CPOOL.filter(c=>c.diff==='easy'),m=CPOOL.filter(c=>c.diff==='medium'),h=CPOOL.filter(c=>c.diff==='hard'),x=CPOOL.filter(c=>c.diff==='elite');
+  return[e[seed%e.length],m[(seed+1)%m.length],h[(seed+2)%h.length],x[(seed+3)%x.length]];
+}
+const claimKey = id=> todayKey()+'_'+id;
+const isClaimed = id=> !!(S.claimed||{})[claimKey(id)];
+const isDone = c=> c.chk(getTD(),S.goals);
+
+// ═══════════════════════════════════════════
+//  HEADER
+// ═══════════════════════════════════════════
+function updateHdr(){
+  const r=getCurRank(),p=getXPProg();
+  document.getElementById('rankName').textContent=r.name.toUpperCase();
+  document.getElementById('rankStars').textContent=r.stars;
+  document.getElementById('xpBar').style.width=p.pct+'%';
+  document.getElementById('xpVal').textContent=p.needed>0?`${S.totalXP.toLocaleString()} / ${p.needed.toLocaleString()} XP`:`${S.totalXP.toLocaleString()} XP — PEAK RANK`;
+  document.getElementById('rpCur').textContent=r.name;
+  document.getElementById('rpNext').textContent=p.needed>0?`${p.nextName} @ ${p.needed.toLocaleString()} XP`:'FIELD MARSHAL';
+}
+
+// ═══════════════════════════════════════════
+//  LOG ACTIVITY
+// ═══════════════════════════════════════════
+function logAct(id,mins){
+  if(!mins||mins<=0){showToast('⚠️','Invalid Entry','Enter minutes greater than 0',false);return;}
+  const act=ACTS.find(a=>a.id===id);
+  const xp=Math.round(mins*act.xpPer);
+  const td=getTD();
+  td[id]=(td[id]||0)+mins;
+  td.xp=(td.xp||0)+xp;
+  const prevIdx=getRankIdx();
+  S.totalXP+=xp;
+  const st=calcStreak();if(st>S.bestStreak)S.bestStreak=st;
+  save();checkBadges();
+  const newIdx=getRankIdx();
+  if(newIdx>prevIdx)setTimeout(()=>showLU(RANKS[newIdx]),700);
+  updateAll();renderMissions();
+  showToast('⚡',`+${xp} XP`,`${mins} min ${act.name} logged`,true);
+  const el=document.getElementById('inp_'+id);if(el)el.value='';
+}
+
+// ═══════════════════════════════════════════
+//  CLAIM CHALLENGE
+// ═══════════════════════════════════════════
+let _preClaimRank=0;
+function claimMission(id){
+  if(isClaimed(id))return;
+  const c=CPOOL.find(x=>x.id===id);
+  if(!c||!isDone(c)){showToast('⚠️','Not Yet','Complete the mission requirements first!',false);return;}
+  if(!S.claimed)S.claimed={};
+  S.claimed[claimKey(id)]=true;
+  _preClaimRank=getRankIdx();
+  S.totalXP+=c.xp;
+  if(!S.chHist)S.chHist=[];
+  S.chHist.unshift({date:todayKey(),name:c.name,xp:c.xp,icon:c.icon,diff:c.diff});
+  checkBadges();save();updateAll();
+  document.getElementById('claimXP').textContent='+'+c.xp;
+  document.getElementById('claimName').textContent=c.name.toUpperCase();
+  document.getElementById('claimModal').classList.remove('hidden');
+  renderMissions();
+}
+function closeClaimModal(){
+  document.getElementById('claimModal').classList.add('hidden');
+  const ni=getRankIdx();if(ni>_preClaimRank)showLU(RANKS[ni]);
+}
+
+// ═══════════════════════════════════════════
+//  BADGES
+// ═══════════════════════════════════════════
+function checkBadges(){
+  BADGES.forEach(b=>{if(!S.badges.includes(b.id)&&b.chk(S)){S.badges.push(b.id);setTimeout(()=>showToast('🎖️','Medal Awarded!',b.name+': '+b.req,true),1000);}});
+  save();
+}
+
+// ═══════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════
+function showToast(ico,title,msg,good){
+  const c=document.getElementById('toasts'),el=document.createElement('div');
+  el.className='toast';
+  el.style.borderColor=good?'#8a7010':'#7a2020';
+  el.innerHTML=`<div class="toast-ico">${ico}</div><div class="toast-body"><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300);},2800);
+}
+function showLU(rank){
+  document.getElementById('luIcon').textContent=rank.icon;
+  document.getElementById('luRankName').textContent=rank.name;
+  document.getElementById('luMsg').textContent=rank.msg;
+  document.getElementById('luPerk').textContent='🎁 '+rank.perk;
+  document.getElementById('luModal').classList.remove('hidden');
+}
+function closeLU(){document.getElementById('luModal').classList.add('hidden');}
+
+// ═══════════════════════════════════════════
+//  RENDER TODAY
+// ═══════════════════════════════════════════
+function renderToday(){
+  const td=getTD(),grid=document.getElementById('actGrid');
+  grid.innerHTML='';
+  ACTS.forEach(act=>{
+    const logged=td[act.id]||0,goal=S.goals[act.id]||60,pct=Math.min(100,(logged/goal)*100),done=pct>=100;
+    const card=document.createElement('div');
+    card.className='act-card'+(done?' complete':'');
+    card.style.setProperty('--act-color',act.color);
+    card.style.setProperty('--act-gradient',act.gradient);
+    card.innerHTML=`
+      <div class="act-status">${done?'✓ COMPLETE':'ACTIVE'}</div>
+      <div class="act-icon-wrap">
+        <div class="act-icon">${act.icon}</div>
+        <div class="act-info-head">
+          <div class="act-name">${act.name}</div>
+          <div class="act-rate">${act.xpPer} XP / MIN</div>
+        </div>
+      </div>
+      <div class="act-prog-wrap">
+        <div class="act-prog-track">
+          <div class="act-prog-fill" style="width:${pct}%;background:${act.gradient}"></div>
+        </div>
+        <div class="act-prog-text">${logged} / ${goal} MIN · ${Math.round(pct)}%</div>
+      </div>
+      <div class="act-input-row">
+        <input type="number" class="act-input" id="inp_${act.id}" placeholder="minutes" min="1" max="999"
+          onkeydown="if(event.key==='Enter')logAct('${act.id}',parseInt(this.value))">
+        <button class="act-btn" style="background:${act.gradient}" onclick="logAct('${act.id}',parseInt(document.getElementById('inp_${act.id}').value))">LOG</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Status chips
+  const st=calcStreak();
+  let sc='stat-chip';if(st>=14)sc+=' streak-fire';else if(st>=5)sc+=' streak-hot';
+  document.getElementById('statusRow').innerHTML=`
+    <div class="${sc}">${st>=14?'🔥🔥':st>=7?'🔥':st>=3?'⚡':'●'} ${st} Day Streak</div>
+    <div class="stat-chip">📅 ${Object.keys(S.daily).length} Active Days</div>
+    <div class="stat-chip">🏆 ${S.bestStreak} Best Streak</div>
+    <div class="stat-chip">⚡ ${S.totalXP.toLocaleString()} Total XP</div>
+    <div class="stat-chip">⚔️ ${(S.chHist||[]).length} Missions</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  RENDER CALENDAR
+// ═══════════════════════════════════════════
+function renderCal(){
+  const now=new Date(),yr=now.getFullYear(),mo=now.getMonth();
+  const fd=new Date(yr,mo,1).getDay(),dim=new Date(yr,mo+1,0).getDate();
+  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const tk=todayKey();
+  let h=`<div class="cal-month-label">${MN[mo]} ${yr}</div><div class="cal-grid">`;
+  ['S','M','T','W','T','F','S'].forEach(d=>{h+=`<div class="cal-dow">${d}</div>`;});
+  for(let i=0;i<fd;i++)h+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=dim;d++){
+    const ds=`${yr}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dd=S.daily[ds],it=ds===tk;
+    let cls='cal-day';
+    if(it)cls+=' today';
+    else if(dd){const tot=(dd.study||0)+(dd.meditation||0)+(dd.reading||0)+(dd.exercise||0);const gt=Object.values(S.goals).reduce((a,b)=>a+b,0);cls+=tot>=gt?' has-data perfect':tot>=gt*.7?' has-data good':' has-data';}
+    const dot=dd&&!it?'<div class="cal-dot"></div>':'';
+    h+=`<div class="${cls}">${d}${dot}</div>`;
+  }
+  h+='</div>';document.getElementById('calWrap').innerHTML=h;
+}
+
+// ═══════════════════════════════════════════
+//  RENDER MISSIONS
+// ═══════════════════════════════════════════
+function renderMissions(){
+  const cs=getDailyChallenges(),td=getTD(),list=document.getElementById('missionList');
+  list.innerHTML=cs.map(c=>{
+    const done=isDone(c),claimed=isClaimed(c.id);
+    const dc=DIFF_COLORS[c.diff]||'#fff';
+    const dlbl={easy:'EASY',medium:'MEDIUM',hard:'HARD',elite:'ELITE ★'}[c.diff];
+    // Progress estimate
+    const progMap={e1:60,m1:120,h1:180,h2:300,x1:300,x2:240,h5:150,m5:90};
+    let pp=0;
+    if(progMap[c.id])pp=Math.min(100,((td.study||0)/progMap[c.id])*100);
+    else if(c.id==='e2'||c.id==='m2')pp=Math.min(100,((td.meditation||0)/(c.id==='e2'?20:45))*100);
+    else if(c.id==='e3'||c.id==='m4')pp=Math.min(100,((td.exercise||0)/(c.id==='e3'?30:60))*100);
+    else if(c.id==='e4')pp=Math.min(100,((td.reading||0)/30)*100);
+    else if(c.id==='h4')pp=Math.min(100,((td.xp||0)/700)*100);
+    else if(c.id==='x3')pp=Math.min(100,((td.xp||0)/500)*100);
+    else if(done)pp=100; else pp=35;
+    if(claimed||done)pp=100;
+    return`<div class="mission-card ${claimed?'claimed':''}" style="--diff-color:${dc}">
+      <div class="mission-icon-wrap">${c.icon}</div>
+      <div class="mission-body">
+        <div class="diff-badge" style="--diff-color:${dc}">${dlbl}</div>
+        <div class="mission-name">${c.name}</div>
+        <div class="mission-desc">${c.desc}</div>
+        <div class="mission-prog-track"><div class="mission-prog-fill" style="width:${pp}%;--diff-color:${dc}"></div></div>
+        ${!claimed
+          ?`<button class="mission-claim-btn ${done?'ready':''}" onclick="claimMission('${c.id}')" ${!done?'disabled':''}>${done?'⚡ CLAIM REWARD':'🔒 In Progress'}</button>`
+          :`<div class="mission-collected">✓ REWARD COLLECTED</div>`
+        }
+      </div>
+      <div class="mission-reward-badge">
+        <div class="reward-xp">+${c.xp}</div>
+        <div class="reward-label">BONUS XP</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const hist=document.getElementById('missionHist'),h=S.chHist||[];
+  if(!h.length){hist.innerHTML='<div style="text-align:center;padding:20px;font-family:\'Source Code Pro\',monospace;font-size:10px;color:var(--text-muted);letter-spacing:2px;">NO MISSIONS COMPLETED YET</div>';return;}
+  const dc2={easy:'#22c55e',medium:'#f97316',hard:'#ef4444',elite:'#f5c518'};
+  hist.innerHTML=h.slice(0,20).map(e=>`<div class="hist-row">
+    <div class="hist-left"><div class="hist-icon">${e.icon}</div><div class="hist-info"><div class="hist-name">${e.name}</div><div class="hist-date">${e.date} · <span style="color:${dc2[e.diff]}">${e.diff.toUpperCase()}</span></div></div></div>
+    <div class="hist-xp">+${e.xp} XP</div>
+  </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+//  RENDER RANKS
+// ═══════════════════════════════════════════
+function renderRanks(){
+  const ci=getRankIdx();
+  document.getElementById('rankList').innerHTML=RANKS.map((r,i)=>{
+    const ach=S.totalXP>=r.xpReq,isCur=i===ci;
+    let cls='rank-item';if(isCur)cls+=' current';else if(ach)cls+=' achieved';
+    return`<div class="${cls}">
+      <div class="rank-icon-box">${r.icon}</div>
+      <div class="rank-text">
+        <div class="rank-item-name">${r.name}</div>
+        <div class="rank-item-stars">${r.stars}</div>
+        ${isCur?'<div class="rank-here">◆ YOU ARE HERE</div>':''}
+      </div>
+      <div class="rank-xp-req">${r.xpReq.toLocaleString()} XP</div>
+      <div class="rank-check" style="color:${isCur?'var(--gold)':ach?'var(--green-bright)':'var(--border2)'}">${isCur?'◀':ach?'✓':'○'}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  RENDER BADGES
+// ═══════════════════════════════════════════
+function renderBadges(){
+  document.getElementById('badgesGrid').innerHTML=BADGES.map(b=>{
+    const e=S.badges.includes(b.id);
+    return`<div class="badge-card ${e?'earned':'locked'}">${e?'<span class="badge-earned-mark">★</span>':''}
+      <span class="badge-ico">${b.icon}</span>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-req">${b.req}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  ANALYTICS
+// ═══════════════════════════════════════════
+let period='week';
+function setPeriod(p,btn){period=p;document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderIntel();}
+function getFiltered(){
+  const all=Object.entries(S.daily).sort((a,b)=>a[0].localeCompare(b[0]));
+  if(period==='all')return all;
+  const cut=new Date();cut.setDate(cut.getDate()-(period==='week'?7:30));
+  return all.filter(([k])=>k>=cut.toISOString().slice(0,10));
+}
+function renderIntel(){
+  const f=getFiltered();
+  const txp=f.reduce((s,[,d])=>s+(d.xp||0),0);
+  const da=f.filter(([,d])=>d.study>0||d.meditation>0||d.reading>0||d.exercise>0).length;
+  const gh=f.filter(([,d])=>ACTS.every(a=>(d[a.id]||0)>=(S.goals[a.id]||30)*.5)).length;
+  document.getElementById('stXP').textContent=txp.toLocaleString();
+  document.getElementById('stDays').textContent=da;
+  document.getElementById('stStreak').textContent=S.bestStreak;
+  document.getElementById('stGoal').textContent=da>0?Math.round((gh/da)*100)+'%':'0%';
+
+  const bxp=Math.max(...Object.values(S.daily).map(d=>d.xp||0),0);
+  const bst=(totMin(S,'study')/60).toFixed(1);
+  document.getElementById('pbStrip').innerHTML=bxp>0?`<div class="pb-strip"><div class="pb-icon">🏆</div><div class="pb-text">PERSONAL BEST · ${bxp} XP in a single day · ${bst}h total study logged</div></div>`:'';
+
+  // Bar chart
+  const l7=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);l7.push({lbl:['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()],xp:(S.daily[k]||{}).xp||0});}
+  const mx=Math.max(...l7.map(d=>d.xp),1);
+  document.getElementById('barChart').innerHTML=l7.map(d=>`<div class="bc-col"><div class="bc-bar" style="height:${Math.max(3,(d.xp/mx)*100)}px"></div><div class="bc-lbl">${d.lbl}<br/>${d.xp}</div></div>`).join('');
+
+  // Breakdown
+  const mm=Math.max(...ACTS.map(a=>f.reduce((s,[,d])=>s+(d[a.id]||0),0)),1);
+  document.getElementById('actBreak').innerHTML=ACTS.map(a=>{
+    const tot=f.reduce((s,[,d])=>s+(d[a.id]||0),0);
+    return`<div class="ab-row">
+      <div class="ab-label">${a.icon} ${a.name.charAt(0)+a.name.slice(1).toLowerCase()}</div>
+      <div class="ab-track"><div class="ab-fill" style="width:${(tot/mm)*100}%;background:${a.gradient}"></div></div>
+      <div class="ab-val">${(tot/60).toFixed(1)}h</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  MISSION LOG
+// ═══════════════════════════════════════════
+function saveLog(){
+  const t=document.getElementById('logText').value.trim();if(!t)return;
+  S.logs.unshift({date:new Date().toISOString(),text:t});
+  save();document.getElementById('logText').value='';renderLog();
+  showToast('📋','Report Filed','Entry saved permanently to your device.',true);
+}
+function renderLog(){
+  const list=document.getElementById('logList');
+  if(!S.logs.length){list.innerHTML='<div style="text-align:center;padding:20px;font-family:\'Source Code Pro\',monospace;font-size:10px;color:var(--text-muted);letter-spacing:2px;">NO ENTRIES YET</div>';return;}
+  list.innerHTML=S.logs.map(e=>{
+    const d=new Date(e.date);
+    const ds=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()+' · '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+    return`<div class="log-entry"><div class="log-entry-date">📍 ${ds}</div><div class="log-entry-text">${e.text}</div></div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════════════
+function renderBase(){
+  document.getElementById('goalsEdit').innerHTML=ACTS.map(a=>`
+    <div class="goal-row">
+      <div class="goal-label">${a.icon} ${a.name.charAt(0)+a.name.slice(1).toLowerCase()}</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="number" class="goal-input" id="g_${a.id}" value="${S.goals[a.id]||60}" min="5" max="600">
+        <span style="font-family:'Source Code Pro',monospace;font-size:10px;color:var(--text-muted)">MIN</span>
+      </div>
+    </div>`).join('');
+  const r=getCurRank();
+  document.getElementById('dossier').innerHTML=`
+    <div class="dossier-row"><span class="dossier-key">RANK</span><span class="dossier-val">${r.icon} ${r.name}</span></div>
+    <div class="dossier-row"><span class="dossier-key">TOTAL XP</span><span class="dossier-val">${S.totalXP.toLocaleString()}</span></div>
+    <div class="dossier-row"><span class="dossier-key">ACTIVE DAYS</span><span class="dossier-val">${Object.keys(S.daily).length}</span></div>
+    <div class="dossier-row"><span class="dossier-key">BEST STREAK</span><span class="dossier-val">${S.bestStreak} days</span></div>
+    <div class="dossier-row"><span class="dossier-key">STUDY HOURS</span><span class="dossier-val">${(totMin(S,'study')/60).toFixed(1)}h</span></div>
+    <div class="dossier-row"><span class="dossier-key">MISSIONS DONE</span><span class="dossier-val">${(S.chHist||[]).length}</span></div>
+    <div class="dossier-row"><span class="dossier-key">MEDALS EARNED</span><span class="dossier-val">${S.badges.length} / ${BADGES.length}</span></div>`;
+}
+function saveGoals(){ACTS.forEach(a=>{const v=parseInt(document.getElementById('g_'+a.id).value);if(v>0)S.goals[a.id]=v;});save();updateAll();showToast('🎯','Targets Updated','Daily goals saved to your device.',true);}
+function resetToday(){
+  if(!confirm('Reset today\'s activity log? All other data is preserved.'))return;
+  const k=todayKey();if(S.daily[k]){S.totalXP-=S.daily[k].xp||0;delete S.daily[k];save();updateAll();showToast('🔄','Today Reset','Activity log cleared.',false);}
+}
+
+// ═══════════════════════════════════════════
+//  TAB NAVIGATION
+// ═══════════════════════════════════════════
+function switchTab(t){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+t).classList.add('active');
+  document.getElementById('tab-'+t).classList.add('active');
+  if(t==='missions')renderMissions();
+  if(t==='ranks')renderRanks();
+  if(t==='medals')renderBadges();
+  if(t==='intel')renderIntel();
+  if(t==='log')renderLog();
+  if(t==='base')renderBase();
+}
+
+// ═══════════════════════════════════════════
+//  CLOCK
+// ═══════════════════════════════════════════
+function tick(){
+  const n=new Date();
+  const h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0'),s=String(n.getSeconds()).padStart(2,'0');
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const el=document.getElementById('clock');if(el)el.textContent=`${days[n.getDay()]} ${String(n.getDate()).padStart(2,'0')} ${months[n.getMonth()]} ${n.getFullYear()} · ${h}:${m}:${s} HRS`;
+  const mr=document.getElementById('mRefresh');if(mr)mr.textContent=`⚡ REFRESHES AT MIDNIGHT · NOW ${h}:${m}`;
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+function updateAll(){updateHdr();renderToday();renderCal();}
+updateAll();checkBadges();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
